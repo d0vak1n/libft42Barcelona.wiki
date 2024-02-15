@@ -1,6 +1,6 @@
 Test file
-
-`#include <stdio.h>
+```
+#include <stdio.h>
 #include <string.h>
 #include <limits.h>
 #include <ctype.h>
@@ -75,4 +75,4 @@ int main(void)
 	printf("strtrim: %s\n\n", sa);
 	return (0);
 }
-`
+```
