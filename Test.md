@@ -46,8 +46,8 @@ int main(void)
 
 	//printf("\nstrrchr: %s : %s\n", strchr(dest, '\0'), ft_strchr(dest, '\0'));
 
-	char dest[5] = "teste";
-	printf("\nstrrchr: %s : %s\n", strrchr(dest, 'e'), ft_strrchr(dest, 'e'));
+	//char dest[5] = "teste";
+	//printf("\nstrrchr: %s : %s\n", strrchr(dest, 'e'), ft_strrchr(dest, 'e'));
 
 	char test1[5] = "test\200";
 	char test2[5] =	"test\0";
@@ -68,11 +68,26 @@ int main(void)
 	char *str5 = "lorem ipsum dolor sit amet";
 	printf("\nft_substr | %s\n\n", ft_substr(str5, 7, 10));
 
-	char * s = ft_strjoin("tripouille", "42");
+	char *s = ft_strjoin("tripouille", "42");
 	printf("strjoin: %s\n\n", s);
 
-	char * sa = ft_strtrim("lorem ipsum dolor sit amet", "te");
+	char *sa = ft_strtrim("lorem ipsum dolor sit amet", "te");
 	printf("strtrim: %s\n\n", sa);
+
+	char **sae = ft_split("me como loss      moco ", ' ');
+	printf("split: trip ouille\n\n");
+	while (*sae)
+	{
+		printf("split: %s\n\n", *sae);
+		sae++;
+	}
+
+	int na = -2147483648;
+	printf("itoa: %s\n", ft_itoa(na));
+
+	char *sf = "Hola";
+	printf("strmapi: %s", ft_strmapi(sf, ft_strdup(sf)));
+
 	return (0);
 }
 ```
