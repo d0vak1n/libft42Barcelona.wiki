@@ -8,9 +8,31 @@ Test file
 #include <unistd.h>
 #include "libft.h"
 
+char	ft_upperize(unsigned int i, char c)
+{
+	if (c >= 'A' && c <= 'Z')
+	{
+		return (c);
+	}
+	else if (c >= 'a' && c <= 'z')
+	{
+		return (c - 32);
+	}
+	else
+	{
+		return (i);
+	}
+}
+
+void	ft_showme(unsigned int i, char *c)
+{
+		write(1, c, 1);
+		i += '0';
+		write(1, &i, 1);
+}
+
 int main(void)
 {
-	
 	char str1[50] = "lorem fistrum por la gloria de mi madre";
 	char str2[50] = "fistrum";
 	int a = 128;
@@ -83,11 +105,34 @@ int main(void)
 	}
 
 	int na = -2147483648;
-	printf("itoa: %s\n", ft_itoa(na));
+	printf("itoa: %s\n\n", ft_itoa(na));
 
 	char *sf = "Hola";
-	printf("strmapi: %s", ft_strmapi(sf, ft_strdup(sf)));
+	printf("strmapi: %s\n\n", ft_strmapi(sf, ft_upperize));
+
+	printf("Iteri:\n"); 
+	char *sg = "Iteri";
+	ft_striteri(sg, ft_showme);
+	printf("\n\n"); 
+
+	printf("Putchar:\n"); 
+	char c = 'a';
+	ft_putchar_fd(c, 1);
+	printf("\n\n");
+
+	char *sh = "Putstr";
+	ft_putstr_fd(sh, 1);
+	printf("\n\n");
+
+	char *si = "Putendl";
+	ft_putendl_fd(si, 1);
+	printf("Hay un salto de linea?\n\n");
+
+	printf("Putnbr:\n");
+	int	nb = -543;
+	ft_putnbr_fd(nb, 1);
 
 	return (0);
 }
+
 ```
